@@ -1,6 +1,5 @@
 # games_search
 ## https://gamessearch-6hdsslm4vap345hngqt7cw.streamlit.app/
----
 ## Basic guide to this program - (使用說明)
 基本介面有兩個，分別為基礎介面(顯示所有遊戲/根據排序後推薦的遊戲)、資料庫介面，以及一個用來顯示勾選遊戲清單/比對項目/比重的可收合表單
 另外、更新資料僅能在本地開啟時更新
@@ -14,10 +13,10 @@
 - 等結果出來
 ---
 ## 其他功能
-右上角(位於topbar右側)的三個點，其中可以切換系統主題(Light/Dark)
-Print可以將目前整頁印出來(可以利用影印機進行)
-Record screen可以錄製螢幕
-Print及Record screen皆為Streamlit預設功能
+- 右上角(位於topbar右側)的三個點，其中可以切換系統主題(Light/Dark)
+- Print可以將目前整頁印出來(可以利用影印機進行)
+- Record screen可以錄製螢幕
+- Print及Record screen皆為Streamlit預設功能
 ---
 另註:開發者團隊不對你錢包內的錢負責，所以在你按下購買遊戲之前請詳細考慮
 若有需要賠償請不要找我們
