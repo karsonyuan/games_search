@@ -16,6 +16,12 @@ from steam_helpers import (
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PREFS_FILE = os.path.join(BASE_DIR, "game_data/sim_user_prefs.json")
 
+# 在 Streamlit Cloud (/mount/src/...) 或手動設 PUBLIC_MODE=1 時，停用共用 JSON 檔
+IS_CLOUD = (
+    os.getenv("PUBLIC_MODE") == "1"
+    or os.path.abspath(__file__).replace("\\", "/").startswith("/mount/src/")
+)
+
 DEFAULT_SIM_WEIGHTS = {
     "use_tags": True,
     "w_tags": 0.65,
@@ -73,6 +79,8 @@ def get_default_sim_prefs() -> dict:
 def load_saved_sim_prefs(prefs_file: str = PREFS_FILE) -> dict:
     """讀取上次儲存的所有勾選項目與比重數字，若無檔案則回傳預設值"""
     merged = get_default_sim_prefs()
+    if IS_CLOUD:
+        return merged
     try:
         if os.path.exists(prefs_file):
             with open(prefs_file, "r", encoding="utf-8") as f:
@@ -104,6 +112,8 @@ def load_saved_sim_prefs(prefs_file: str = PREFS_FILE) -> dict:
 
 def save_sim_prefs(prefs: dict, prefs_file: str = PREFS_FILE) -> None:
     """將所有勾選狀態與比重數字原子寫入本地 JSON，下次比較自動沿用，除非手動重置"""
+    if IS_CLOUD:
+        return
     clean = {}
     for k, default_v in DEFAULT_SIM_WEIGHTS.items():
         v = prefs.get(k, default_v)

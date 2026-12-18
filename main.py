@@ -9,6 +9,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from game_detail import render_detail_page
 from similarity_engine import (
+    IS_CLOUD,
     DEFAULT_SELECTED_LANGS,
     DEFAULT_SIM_WEIGHTS,
     MAX_STORE_TAGS,
@@ -603,30 +604,33 @@ def _clear_compare_selections():
 
 
 def get_compare_logger() -> logging.Logger:
-    """建立獨立 logger，避免 Streamlit rerun 時重複輸出 log"""
     logger = logging.getLogger("steam_compare_action")
     logger.setLevel(logging.INFO)
     logger.propagate = False
-
     if not logger.handlers:
-        formatter = logging.Formatter(
-            "%(asctime)s | %(levelname)s | %(message)s",
-            datefmt="%Y-%m-%d %H:%M:%S",
-        )
-        file_handler = logging.FileHandler(COMPARE_LOG_FILE, encoding="utf-8")
-        file_handler.setFormatter(formatter)
-        logger.addHandler(file_handler)
+        if IS_CLOUD:
+            logger.addHandler(logging.NullHandler())
+        else:
+            os.makedirs(os.path.dirname(COMPARE_LOG_FILE), exist_ok=True)
+            formatter = logging.Formatter(
+                "%(asctime)s | %(levelname)s | %(message)s",
+                datefmt="%Y-%m-%d %H:%M:%S",
+            )
+            file_handler = logging.FileHandler(COMPARE_LOG_FILE, encoding="utf-8")
+            file_handler.setFormatter(formatter)
+            logger.addHandler(file_handler)
 
-        stream_handler = logging.StreamHandler()
-        stream_handler.setFormatter(formatter)
-        logger.addHandler(stream_handler)
+            stream_handler = logging.StreamHandler()
+            stream_handler.setFormatter(formatter)
+            logger.addHandler(stream_handler)
 
     return logger
 
 
 @st.cache_resource(show_spinner=False)
 def reset_compare_log_on_startup() -> bool:
-    """Streamlit 伺服器啟動時只執行一次：先關閉舊 handler 再刪除 log 檔"""
+    if IS_CLOUD:
+        return True
     logger = logging.getLogger("steam_compare_action")
     for h in list(logger.handlers):
         h.close()
@@ -1217,9 +1221,12 @@ st.markdown(
     f'<div class="topbar-brand">{brand_icon_html}<span>Steam 遊戲推薦平台</span></div>',
     unsafe_allow_html=True,
 )
-
-sync_manager = get_sync_manager()
-sync_snap = sync_manager.get_snapshot()
+if IS_CLOUD:
+    sync_manager = None
+    sync_snap = {"running": False}
+else:
+    sync_manager = get_sync_manager()
+    sync_snap = sync_manager.get_snapshot()
 df = get_games_df_fast(DB_FILE, freeze_during_sync=bool(sync_snap["running"]))
 selected_appid = get_selected_appid()
 
@@ -1258,7 +1265,13 @@ else:
         else:
             sync_banner_slot.empty()
 
-    tab_preview, tab_sync = st.tabs(["🎮 遊戲排序預覽", "⚙️ 資料庫背景同步"])
+    if not IS_CLOUD:
+        sync_banner_slot = st.empty()
+        # ...原本處理 sync_snap["running"] / _sync_done_notice 的區塊放進來...
+        tab_preview, tab_sync = st.tabs(["🎮 遊戲排序預覽", "⚙️ 資料庫背景同步"])
+    else:
+        tab_preview = st.container()
+        tab_sync = None
 
     # ==================== 分頁 1：遊戲列表預覽 & 相似度查找 ====================
     with tab_preview:
@@ -1445,5 +1458,6 @@ else:
             )
 
     # ==================== 分頁 2：資料庫背景同步中心 ====================
-    with tab_sync:
-        render_sync_page(db_file=DB_FILE)
+    if tab_sync is not None:
+        with tab_sync:
+            render_sync_page(db_file=DB_FILE)
