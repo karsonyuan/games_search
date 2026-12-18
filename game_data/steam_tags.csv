@@ -1,0 +1,430 @@
+﻿tag_id,name_zh,name_en
+9,策略,Strategy
+19,動作,Action
+21,冒險,Adventure
+84,設計及繪圖,Design & Illustration
+87,工具,Utilities
+113,免費遊玩,Free to Play
+122,角色扮演,RPG
+128,大型多人,Massively Multiplayer
+492,獨立,Indie
+493,搶先體驗,Early Access
+597,休閒,Casual
+599,模擬,Simulation
+699,競速,Racing
+701,運動,Sports
+784,影像製作,Video Production
+809,圖片編輯,Photo Editing
+872,動畫和模型製作,Animation & Modeling
+1027,音訊製作,Audio Production
+1036,教育學習,Education
+1445,訓練軟體,Software Training
+1616,火車,Trains
+1621,音樂,Music
+1625,平台,Platformer
+1628,類銀河戰士惡魔城,Metroidvania
+1637,狗,Dogs
+1643,建造,Building
+1644,駕駛,Driving
+1645,塔防,Tower Defense
+1646,砍殺,Hack and Slash
+1647,西部,Western
+1651,諷刺,Satire
+1654,放鬆,Relaxing
+1659,喪屍,Zombies
+1662,生存,Survival
+1663,第一人稱射擊,FPS
+1664,解謎,Puzzle
+1665,三消,Match 3
+1666,卡牌遊戲,Card Game
+1667,恐怖,Horror
+1669,可製作模組,Moddable
+1670,4X,4X
+1671,超級英雄,Superhero
+1673,外星人,Aliens
+1674,打字,Typing
+1676,即時策略,RTS
+1677,回合制,Turn-Based
+1678,戰爭,War
+1680,搶劫,Heist
+1681,海盜,Pirates
+1684,奇幻,Fantasy
+1685,合作,Co-op
+1687,潛行,Stealth
+1688,忍者,Ninja
+1693,經典,Classic
+1695,開放世界,Open World
+1697,第三人稱視角,Third Person
+1698,點擊冒險,Point & Click
+1702,工藝,Crafting
+1708,戰術,Tactical
+1710,超現實,Surreal
+1714,迷幻,Psychedelic
+1716,類 Rogue,Roguelike
+1717,六角格棋盤,Hex Grid
+1718,多人線上戰術競技,MOBA
+1719,歡樂,Comedy
+1720,迷宮探索,Dungeon Crawler
+1721,心理恐怖,Psychological Horror
+1723,動作即時策略,Action RTS
+1730,倉庫番,Sokoban
+1732,立體像素,Voxel
+1734,快節奏,Fast-Paced
+1738,隱藏物件,Hidden Object
+1741,回合制策略,Turn-Based Strategy
+1742,劇情豐富,Story Rich
+1743,格鬥,Fighting
+1746,籃球,Basketball
+1751,漫畫,Comic Book
+1752,節奏,Rhythm
+1753,滑板,Skateboarding
+1754,MMORPG,MMORPG
+1755,太空,Space
+1756,好評原聲帶,Great Soundtrack
+1759,永久死亡,Perma Death
+1770,棋盤遊戲,Board Game
+1773,街機,Arcade
+1774,射擊,Shooter
+1775,玩家對戰,PvP
+1776,間諜,Espionage
+1777,蒸汽龐克,Steampunk
+3796,小說改編,Based On A Novel
+3798,橫向捲軸,Side Scroller
+3799,視覺小說,Visual Novel
+3810,沙盒,Sandbox
+3813,即時戰術,Real Time Tactics
+3814,第三人稱射擊,Third-Person Shooter
+3834,探索,Exploration
+3835,末日之後,Post-apocalyptic
+3839,第一人稱視角,First-Person
+3841,單機合作,Local Co-Op
+3843,線上合作,Online Co-Op
+3854,故事架構豐富,Lore-Rich
+3859,多人,Multiplayer
+3871,2D,2D
+3877,精確平台,Precision Platformer
+3878,競技,Competitive
+3916,老式,Old School
+3920,烹飪,Cooking
+3934,沉浸,Immersive
+3942,科幻,Sci-fi
+3952,哥德,Gothic
+3955,角色動作,Character Action Game
+3959,輕度 Rogue,Roguelite
+3964,像素風格,Pixel Graphics
+3965,巨作,Epic
+3968,物理,Physics
+3978,生存恐怖,Survival Horror
+3987,歷史,Historical
+3993,戰鬥,Combat
+4004,復古,Retro
+4026,低容錯,Difficult
+4036,跑酷,Parkour
+4046,龍,Dragons
+4057,魔法,Magic
+4064,驚悚,Thriller
+4085,日本動畫,Anime
+4094,極簡主義,Minimalist
+4102,對戰競速,Combat Racing
+4106,動作冒險,Action-Adventure
+4115,電馭叛客,Cyberpunk
+4136,搞笑,Funny
+4137,超人類主義,Transhumanism
+4145,電影感,Cinematic
+4150,二戰,World War II
+4155,職業導向,Class-Based
+4158,帶狀捲軸動作,Beat 'em up
+4161,即時,Real-Time
+4166,氛圍,Atmospheric
+4168,軍事,Military
+4172,中世紀,Medieval
+4175,擬真,Realistic
+4182,單人,Singleplayer
+4184,棋類,Chess
+4190,易上癮,Addictive
+4191,3D,3D
+4195,卡通風格,Cartoony
+4202,貿易,Trading
+4231,動作角色扮演,Action RPG
+4234,短片,Short
+4236,打寶,Loot
+4242,影集,Episodic
+4252,風格化,Stylized
+4255,清版射擊,Shoot 'Em Up
+4291,太空船,Spaceships
+4295,未來,Futuristic
+4305,色彩鮮艷,Colorful
+4325,回合制戰鬥,Turn-Based Combat
+4328,城市營造,City Builder
+4342,黑暗,Dark
+4345,鮮血,Gore
+4364,大戰略,Grand Strategy
+4400,抽象,Abstract
+4434,日系角色扮演,JRPG
+4474,電腦角色扮演,CRPG
+4486,自選冒險體驗,Choose Your Own Adventure
+4508,合作戰役,Co-op Campaign
+4520,農場管理,Farming
+4535,矮人,Dwarves
+4559,快速反應事件,Quick-Time Events
+4562,卡通,Cartoon
+4598,架空歷史,Alternate History
+4604,黑暗奇幻,Dark Fantasy
+4608,劍術,Swordplay
+4637,俯視視角射擊,Top-Down Shooter
+4667,暴力,Violent
+4684,戰爭遊戲,Wargame
+4695,經濟,Economy
+4711,值得重玩,Replay Value
+4726,可愛,Cute
+4736,2D 格鬥,2D Fighter
+4747,自訂角色,Character Customization
+4758,雙搖桿射擊,Twin Stick Shooter
+4777,華麗格鬥,Spectacle fighter
+4791,俯視視角,Top-Down
+4821,機甲,Mechs
+4835,六自由度,6DOF
+4840,四人單機,4 Player Local
+4845,資本主義,Capitalism
+4852,斯諾克,Billiards
+4878,諧仿,Parody
+4885,彈幕,Bullet Hell
+4947,愛情,Romance
+4975,假 3D,2.5D
+4994,海戰,Naval Combat
+5030,反烏托邦,Dystopian
+5055,電競,eSports
+5125,程序生成,Procedural Generation
+5154,競分,Score Attack
+5160,恐龍,Dinosaurs
+5179,冷戰,Cold War
+5186,心理,Psychological
+5230,續作,Sequel
+5300,創世神,God Game
+5348,模組,Mod
+5350,闔家,Family Friendly
+5363,毀滅,Destruction
+5372,陰謀,Conspiracy
+5379,2D 平台,2D Platformer
+5382,一戰,World War I
+5390,時間競速,Time Attack
+5395,3D 平台,3D Platformer
+5407,效能測試,Benchmark
+5411,唯美,Beautiful
+5432,程式設計,Programming
+5502,駭客,Hacking
+5537,平台解謎,Puzzle Platformer
+5547,競技場射擊,Arena Shooter
+5608,感性,Emotional
+5613,推理,Detective
+5652,收集型平台,Collectathon
+5673,現代,Modern
+5708,重製,Remake
+5711,團隊導向,Team-Based
+5716,懸疑,Mystery
+5727,棒球,Baseball
+5752,機器人,Robots
+5765,槍械改造,Gun Customization
+5794,科學,Science
+5796,子彈時間,Bullet Time
+5851,等角視角,Isometric
+5900,步行模擬,Walking Simulator
+5914,網球,Tennis
+5923,黑色幽默,Dark Humor
+5941,重啟,Reboot
+5981,採礦,Mining
+6041,馬匹,Horses
+6052,黑色,Noir
+6054,精靈,Elves
+6129,邏輯,Logic
+6214,鳥,Birds
+6276,庫存管理,Inventory Management
+6310,外交,Diplomacy
+6378,犯罪,Crime
+6426,選擇導向,Choices Matter
+6506,3D 格鬥,3D Fighter
+6621,彈珠檯,Pinball
+6625,時空操控,Time Manipulation
+6650,裸露,Nudity
+6691,90 年代,1990's
+6702,火星,Mars
+6730,玩家合作,PvE
+6815,手繪,Hand-drawn
+6835,撲克牌,Poker
+6869,非線性,Nonlinear
+6910,海軍,Naval
+6915,武術,Martial Arts
+6948,羅馬,Rome
+6971,多結局,Multiple Endings
+7038,高爾夫球,Golf
+7107,即時含暫停,Real-Time with Pause
+7108,派對,Party
+7178,派對遊戲,Party Game
+7208,女主人翁,Female Protagonist
+7250,線性,Linear
+7309,滑雪,Skiing
+7328,保齡球,Bowling
+7332,基地建設,Base Building
+7368,單機多人,Local Multiplayer
+7423,狙擊手,Sniper
+7432,洛夫克拉夫特式,Lovecraftian
+7481,控制器,Controller
+7556,骰子,Dice
+7569,網格導向動作,Grid-Based Movement
+7622,越野,Offroad
+7702,敘事,Narrative
+7743,80 年代,1980s
+7926,人工智慧,Artificial Intelligence
+7948,原聲帶,Soundtrack
+8013,軟體,Software
+8075,TrackIR,TrackIR
+8093,小遊戲,Minigames
+8122,關卡編輯,Level Editor
+8253,音樂動態生成,Music-Based Procedural Generation
+8369,調查,Investigation
+8666,奔跑,Runner
+8945,資源管理,Resource Management
+9130,Hentai,Hentai
+9157,水底,Underwater
+9204,沉浸模擬,Immersive Sim
+9271,交換卡牌,Trading Card Game
+9541,惡魔,Demons
+9551,戀愛模擬,Dating Sim
+9564,狩獵,Hunting
+9592,動態旁白,Dynamic Narration
+9626,動物,Animals
+9803,雪,Snow
+10235,生活模擬,Life Sim
+10383,運輸,Transportation
+10397,網路梗,Memes
+10437,益智問答,Trivia
+10617,日本武士,Samurai
+10679,時光旅行,Time Travel
+10695,團隊角色扮演,Party-Based RPG
+10808,靈異,Supernatural
+10816,分割畫面,Split Screen
+11014,互動小說,Interactive Fiction
+11095,競速魔王戰,Boss Rush
+11104,載具對戰,Vehicular Combat
+11123,僅滑鼠,Mouse Only
+11333,惡人主角,Villain Protagonist
+11634,維京,Vikings
+12057,教學,Tutorial
+12095,色情內容,Sexual Content
+12190,拳擊,Boxing
+12472,管理,Management
+12686,吸血鬼,Vampires
+13070,接龍,Solitaire
+13276,坦克,Tanks
+13382,射箭,Archery
+13577,航海,Sailing
+13782,試驗性,Experimental
+13906,遊戲開發,Game Development
+14139,回合制戰術,Turn-Based Tactics
+14720,懷舊,Nostalgia
+14906,蓄意操控困難,Intentionally Awkward Controls
+15045,飛行,Flight
+15277,哲理,Philosophical
+15564,釣魚,Fishing
+15868,越野機車賽,Motocross
+15954,無聲主角,Silent Protagonist
+16094,神話,Mythology
+16250,賭博,Gambling
+16598,太空模擬,Space Sim
+16689,時間管理,Time Management
+17015,狼人,Werewolves
+17305,策略角色扮演,Strategy RPG
+17337,旅鼠,Lemmings
+17389,桌上遊戲,Tabletop
+17770,異步多人,Asynchronous Multiplayer
+17894,貓,Cats
+18594,全動態影像,FMV
+19568,單車,Cycling
+19780,潛水艇,Submarine
+19995,黑色喜劇,Dark Comedy
+20486,狼,Wolves
+21006,地底,Underground
+21635,語言學習,Language Learning
+21725,戰術角色扮演,Tactical RPG
+21978,虛擬實境,VR
+22602,農業,Agriculture
+22955,迷你高爾夫,Mini Golf
+23491,打掃,Cleaning
+24003,文字遊戲,Word Game
+25085,觸控,Touch-Friendly
+25959,武俠,Wuxia
+26921,政治模擬,Political Sim
+27758,聲控,Voice Control
+28444,雪板,Snowboarding
+29482,類魂,Souls-like
+30358,自然,Nature
+31275,純文字,Text-Based
+31579,少女遊戲,Otome
+32322,牌組製作,Deckbuilding
+33572,麻將,Mahjong
+35079,工作模擬,Job Simulator
+37376,方塊掉落,Falling Blocks
+42089,突發驚嚇,Jump Scare
+42152,對話導向,Dialogue Heavy
+42804,動作類 Rogue,Action Roguelike
+44868,LGBTQ+,LGBTQ+
+46348,動物園,Zoo
+47827,摔角,Wrestling
+49213,橄欖球,Rugby
+52406,邪教,Cult
+56690,軌道射擊,On-Rails Shooter
+61357,電子樂,Electronic Music
+71389,拼字,Spelling
+87918,農場模擬,Farming Sim
+91114,商店經營,Shop Keeper
+96359,溜冰,Skating
+97070,暗殺,Assassins
+97376,愜意,Cozy
+117648,8 位元音樂,8-bit Music
+123332,機車 / 腳踏車,Bikes
+129761,全地形載具,ATV
+150626,遊戲,Gaming
+158638,板球,Cricket
+176981,大逃殺,Battle Royale
+180368,信仰,Faith
+189941,純樂器,Instrumental Music
+198631,不可思議迷宮,Mystery Dungeon
+198913,摩托車,Motorbike
+220585,殖民模擬,Colony Sim
+252854,極限單車,BMX
+255534,自動化,Automation
+323922,無雙,Musou
+324176,曲棍球,Hockey
+337964,搖滾樂,Rock Music
+353880,刷寶射擊,Looter Shooter
+454187,傳統類 Rogue,Traditional Roguelike
+507423,狐狸,Foxes
+552282,溫馨,Wholesome
+560542,遞增,Incremental
+603297,硬體,Hardware
+615955,放置,Idler
+620519,英雄射擊,Hero Shooter
+723991,逆彈幕,Bullet Heaven
+745697,社交推理,Social Deduction
+760247,仙俠,Xianxia
+769306,密室逃脫,Escape Room
+776177,360 全景影片,360 Video
+791774,卡牌對戰,Card Battler
+847164,排球,Volleyball
+856791,非對稱 VR,Asymmetric VR
+889937,裝飾,Decorating
+916648,生物收集,Creature Collector
+1023537,老式射擊,Boomer Shooter
+1084988,自動對戰,Auto Battler
+1091588,類 Rogue 牌組製作,Roguelike Deckbuilder
+1100686,傳染病模擬,Outbreak Sim
+1100687,汽機車模擬,Automobile Sim
+1100688,醫療模擬,Medical Sim
+1100689,開放世界生存工藝,Open World Survival Craft
+1199779,撤離射擊,Extraction Shooter
+1220528,嗜好模擬,Hobby Sim
+1239876,組織整理,Organizing
+1254546,足球,Football (Soccer)
+1254552,美式足球,Football (American)
+1320952,桌面夥伴,Desktop Companion
+1352486,水豚,Capybaras
