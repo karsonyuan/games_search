@@ -19,6 +19,7 @@ from sync_worker import (
     calc_steamdb_score,
     clean_backup_fields,
     find_local_kaggle_json,
+    cleanup_kaggle_cache,
     init_db,
     load_pics_cache_dates,
     need_pics_update,
@@ -321,19 +322,39 @@ def run_pipeline(cfg: dict):
             reporter.update(
                 step_code="STEP_A",
                 step_title="步驟 A：上網檢查並載入 Kaggle 資料集",
-                detail=f"正在檢查 / 下載 {cfg['kaggle_dataset']}...",
+                detail=f"正在檢查 / 下載 {cfg['kaggle_dataset']} (僅抓取 games.json)...",
                 progress=0.1,
             )
             reporter.log(f"🌐 正在上網檢查並載入 Kaggle 資料集 ({cfg['kaggle_dataset']})...")
             import kagglehub
 
-            dataset_dir = kagglehub.dataset_download(cfg["kaggle_dataset"])
-            backup_file = os.path.join(dataset_dir, "games.json")
-            if not os.path.exists(backup_file):
-                json_files = [f for f in os.listdir(dataset_dir) if f.endswith(".json")]
-                if not json_files:
-                    raise FileNotFoundError(f"在資料夾 {dataset_dir} 中找不到 JSON 檔案")
-                backup_file = os.path.join(dataset_dir, json_files[0])
+            try:
+                # 指定 path="games.json"，只下載 JSON，完全不抓 CSV
+                downloaded = kagglehub.dataset_download(
+                    cfg["kaggle_dataset"],
+                    path="games.json",
+                )
+            except Exception as e:
+                reporter.log(f"⚠️ 單檔下載 games.json 失敗 ({e})，改為下載完整資料集...")
+                downloaded = kagglehub.dataset_download(cfg["kaggle_dataset"])
+
+            if os.path.isfile(downloaded):
+                backup_file = downloaded
+            else:
+                backup_file = os.path.join(downloaded, "games.json")
+                if not os.path.exists(backup_file):
+                    json_files = [f for f in os.listdir(downloaded) if f.endswith(".json")]
+                    if not json_files:
+                        raise FileNotFoundError(f"在資料夾 {downloaded} 中找不到 JSON 檔案")
+                    backup_file = os.path.join(downloaded, json_files[0])
+
+            # 順便清理舊版本資料夾與所有 .csv
+            removed_vers, removed_csvs, freed_mb = cleanup_kaggle_cache(backup_file)
+            if removed_vers > 0 or removed_csvs > 0:
+                reporter.log(
+                    f"🧹 已清理 Kaggle 快取：刪除 {removed_vers} 個舊版本、"
+                    f"{removed_csvs} 個 CSV 檔（釋放約 {freed_mb:.1f} MB）"
+                )
         else:
             backup_file = local_backup_file
             reporter.update(

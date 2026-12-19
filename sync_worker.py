@@ -16,6 +16,7 @@ import urllib.request
 import streamlit as st
 import subprocess
 import sys
+import shutil
 
 # ================= 預設設定區 =================
 DEFAULT_CONFIG = {
@@ -569,7 +570,64 @@ def find_local_kaggle_json(kaggle_dataset: str) -> str | None:
             if matches:
                 return matches[-1]
     return None
+def cleanup_kaggle_cache(keep_json_path: str) -> tuple[int, int, float]:
+    """
+    清理 kagglehub 快取：
+    1. 刪除同一資料集下，除了目前版本以外的所有舊版本資料夾與標記檔
+    2. 刪除目前版本資料夾內所有用不到的 .csv 檔案
+    回傳：(刪除的舊版本數, 刪除的 CSV 數, 釋放空間 MB)
+    """
+    removed_versions = 0
+    removed_csvs = 0
+    freed_bytes = 0
 
+    def _dir_size(path: str) -> int:
+        total = 0
+        for root, _, files in os.walk(path):
+            for fn in files:
+                fp = os.path.join(root, fn)
+                try:
+                    total += os.path.getsize(fp)
+                except OSError:
+                    pass
+        return total
+
+    current_ver_dir = os.path.dirname(os.path.abspath(keep_json_path))
+    current_ver_name = os.path.basename(current_ver_dir)
+    versions_dir = os.path.dirname(current_ver_dir)
+
+    # 安全防呆：只清理 kagglehub 的 versions 目錄
+    if os.path.basename(versions_dir) == "versions" and os.path.isdir(versions_dir):
+        keep_markers = {current_ver_name, f"{current_ver_name}.complete"}
+        for entry in os.listdir(versions_dir):
+            if entry in keep_markers:
+                continue
+            entry_path = os.path.join(versions_dir, entry)
+            try:
+                if os.path.isdir(entry_path):
+                    freed_bytes += _dir_size(entry_path)
+                    shutil.rmtree(entry_path)
+                    removed_versions += 1
+                elif os.path.isfile(entry_path):
+                    freed_bytes += os.path.getsize(entry_path)
+                    os.remove(entry_path)
+            except OSError:
+                pass
+
+    # 刪除目前版本資料夾內所有 .csv 檔案（包含以前整包下載遺留的）
+    if os.path.isdir(current_ver_dir):
+        for root, _, files in os.walk(current_ver_dir):
+            for fn in files:
+                if fn.lower().endswith(".csv"):
+                    fp = os.path.join(root, fn)
+                    try:
+                        freed_bytes += os.path.getsize(fp)
+                        os.remove(fp)
+                        removed_csvs += 1
+                    except OSError:
+                        pass
+
+    return removed_versions, removed_csvs, freed_bytes / (1024 * 1024)
 
 def init_db(filepath: str) -> sqlite3.Connection:
     """建立連線、防鎖死設定、資料表與索引（check_same_thread=False 供背景執行緒使用）"""
